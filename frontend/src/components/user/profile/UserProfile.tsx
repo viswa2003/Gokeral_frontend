@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import axios from "axios";
 import { UserHeader } from "../UserHeader"
 import { UserSidebar } from "./UserSidebar";
 import { HomeTab } from "../tabs/HomeTab";
@@ -12,8 +13,8 @@ import { DataTab } from "../tabs/DataTab";
 import { Button, Spin } from "antd";
 import { MenuOutlined } from "@ant-design/icons";
 import type { JSX } from "react/jsx-runtime";
-import "../styles/UserProfile.css";
-import { authService } from "../../services/authServices";
+import "../../styles/UserProfile.css";
+import { authService } from "../../../services/authServices";
 import type { UserTabKey } from "../tabs/HomeTab";
 
 export type TabKey = UserTabKey | "vehicles";
@@ -180,7 +181,7 @@ export const UserProfile = () => {
     ),
     bookings: <BookingsTabUser loading={loading} />,
     vehicles: (
-      <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+      <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
         <div className="flex items-start justify-between">
           <div>
             <h3 className="text-2xl font-bold">Your Vehicles</h3>
@@ -189,7 +190,7 @@ export const UserProfile = () => {
           <div>
             <button
               type="button"
-              className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700"
+              className="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700"
               onClick={() => alert('Open Add Vehicle')}
             >
               + Add Vehicle
@@ -206,24 +207,26 @@ export const UserProfile = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-gray-100">
+    <div className="min-h-screen bg-gradient-to-b from-green-50 to-gray-100">
       <UserHeader
         navigate={navigate}
         handleLogout={handleLogout}
         username={userData.name}
       />
 
-      <div className="flex relative w-full pl-0 pr-10">
+      <div className="flex relative w-full pl-0 pr-4 pt-6">
 
         {/* Mobile menu button with animation */}
-        <Button
-          type="default"
-          icon={<MenuOutlined />}
-          className={`md:hidden fixed top-20 left-4 z-30 bg-white shadow-md
-            hover:bg-blue-50 transition-all duration-300 ${sidebarOpen ? 'rotate-90' : ''}`}
-          onClick={toggleSidebar}
-          size="middle"
-        />
+        {windowWidth <= 768 && (
+          <Button
+            type="default"
+            icon={<MenuOutlined />}
+            className={`fixed top-20 left-4 z-30 bg-white shadow-md
+              hover:bg-green-50 transition-all duration-300 ${sidebarOpen ? 'rotate-90' : ''}`}
+            onClick={toggleSidebar}
+            size="middle"
+          />
+        )}
 
         {/* Sidebar with animation */}
         <UserSidebar
@@ -237,9 +240,9 @@ export const UserProfile = () => {
         />
 
         {/* Main Content with transition effects */}
-        <div className="flex-1 p-4 md:p-6 pt-0 md:pt-0 min-h-screen w-full transition-all duration-300 ease-in-out">
+        <div className="flex-1 p-2 md:pl-4 min-h-screen w-full transition-all duration-300 ease-in-out">
 
-          <div className="w-full mx-auto bg-white rounded-xl shadow-sm p-10">
+          <div className="w-full mx-auto bg-white rounded-xl shadow-sm p-4 md:p-6">
 
             {loading ? (
               <div className="flex justify-center items-center min-h-64">
@@ -251,7 +254,7 @@ export const UserProfile = () => {
           </div>
           
           {/* Footer */}
-          <div className="mt-8 text-center text-gray-500 text-sm py-4">
+          <div className="mt-4 text-center text-gray-500 text-sm py-2">
             <p>&copy; {new Date().getFullYear()} Your Company. All rights reserved.</p>
           </div>
         </div>

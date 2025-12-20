@@ -11,6 +11,12 @@ import stack5 from "../assets/photostack/stack5.webp";
 import stack6 from "../assets/photostack/stack6.webp";
 import kochi from "../assets/destinations/kochi.jpg";
 import munnar from "../assets/destinations/munnar.jpg";
+import thekkady from "../assets/destinations/thekkady.jpg";
+import palakkad from "../assets/destinations/palakkad.jpg";
+import alappuzha from "../assets/destinations/Alappuha.webp";
+import wayanad from "../assets/destinations/wayanad.jpg";
+
+
 
 const HomePage = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -55,11 +61,11 @@ const HomePage = () => {
 
   const destinations = [
     { name: "Munnar", image: munnar },
-    { name: "Alleppey", image: "https://images.unsplash.com/photo-1598948485421-33a1655d3c18?q=80&w=2070&auto=format&fit=crop" },
-    { name: "Palakkad", image: "https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?q=80&w=2068&auto=format&fit=crop" },
-    { name: "Wayanad", image: "https://images.unsplash.com/photo-1605640840605-14ac1855827b?q=80&w=2062&auto=format&fit=crop" },
+    { name: "Alleppey", image: alappuzha },
+    { name: "Palakkad", image: palakkad },
+    { name: "Wayanad", image: wayanad },
     { name: "Kochi", image: kochi },
-    { name: "Thekkady", image: "https://images.unsplash.com/photo-1587476544789-76a9a14c28b8?q=80&w=2070&auto=format&fit=crop" }
+    { name: "Thekkady", image: thekkady }
   ];
 
   useEffect(() => {

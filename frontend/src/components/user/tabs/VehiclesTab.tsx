@@ -106,8 +106,8 @@ export const VehiclesTab = ({ onAddVehicle }: VehiclesTabProps) => {
                 {/* VEHICLE HEADER */}
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="bg-blue-100 p-3 rounded-lg">
-                      <CarOutlined className="text-2xl text-blue-600" />
+                    <div className="bg-green-100 p-3 rounded-lg">
+                      <CarOutlined className="text-2xl text-green-600" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-lg text-gray-800">{vehicle.vehicleModel}</h3>

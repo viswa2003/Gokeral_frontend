@@ -64,12 +64,22 @@ const LoginForm = ({
         password: formData.password,
       };
 
+      let response;
       if (userType === "driver") {
-        await authService.driverLogin(loginData);
-        navigate('/driver/profile');
+        response = await authService.driverLogin(loginData);
       } else {
-        await authService.userLogin(loginData);
-        navigate(navigateTo);
+        response = await authService.userLogin(loginData);
+      }
+
+      // Only navigate if login was successful
+      if (response.success || response.token) {
+        if (userType === "driver") {
+          navigate('/driver/profile');
+        } else {
+          navigate(navigateTo);
+        }
+      } else {
+        setError(response.message || "Login failed");
       }
     } catch (err: unknown) {
       console.error("Login error:", err);
@@ -216,10 +226,10 @@ const LoginForm = ({
 
           {/* Switch Login Type */}
           {switchLoginLink && switchLoginText && (
-            <div className="text-center">
+            <div className="mt-4">
               <Link
                 to={switchLoginLink}
-                className="inline-block px-6 py-2 text-gray-600 hover:text-gray-800 border border-gray-300 rounded-lg hover:border-gray-400 transition-all"
+                className="w-full flex justify-center py-3 px-4 border border-gray-300 rounded-xl text-gray-600 font-medium hover:bg-gray-50 transition-all"
               >
                 {switchLoginText}
               </Link>

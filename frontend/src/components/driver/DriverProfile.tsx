@@ -4,23 +4,28 @@ import { useEffect, useState } from "react";
 import { Spin, message, Button } from "antd";
 import { useNavigate } from "react-router-dom";
 import { MenuOutlined } from "@ant-design/icons";
-import { UserHeader } from "../UserHeader";
-import { DriverSidebar, type DriverTabKey } from "../driverprofile/DriverSidebar";
-import { DriverHomeTab, type DriverData } from "../tabs/DriverHomeTab";
-import { DriverPersonalInfoTab } from "../tabs/DriverPersonalInfoTab";
-import { VehiclesTab } from "../tabs/VehiclesTab";
-import { BookingsTabUser } from "../tabs/BookingTab";
-import { SecurityTab } from "../tabs/SecurityTab";
-import { PrivacyTab } from "../tabs/PrivacyTab";
-import { DataTab } from "../tabs/DataTab";
-import DriverAddDetails from "../driverprofile/modal/driverAddDetails";
+import { UserHeader } from "../user/UserHeader";
+import { DriverSidebar, type DriverTabKey } from "./driverprofile/DriverSidebar";
+import { DriverHomeTab, type DriverData } from "../user/tabs/DriverHomeTab";
+import { DriverPersonalInfoTab } from "../user/tabs/DriverPersonalInfoTab";
+import { VehiclesTab } from "../user/tabs/VehiclesTab";
+import { BookingsTabUser } from "../user/tabs/BookingTab";
+import { SecurityTab } from "../user/tabs/SecurityTab";
+import { PrivacyTab } from "../user/tabs/PrivacyTab";
+import { DataTab } from "../user/tabs/DataTab";
+import DriverAddDetails from "./driverprofile/modal/driverAddDetails";
+import AddVehicleModal from "./driverprofile/modal/driverAddVehicle";
 import { authService } from "../../services/authServices";
 
 export const DriverProfile = () => {
   const [activeTab, setActiveTab] = useState<DriverTabKey>("home");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [windowWidth, setWindowWidth] = useState(
+    typeof window !== "undefined" ? window.innerWidth : 0
+  );
   const [loading, setLoading] = useState(true);
   const [personalInfoModalOpen, setPersonalInfoModalOpen] = useState(false);
+  const [addVehicleModalOpen, setAddVehicleModalOpen] = useState(false);
   const [driverData, setDriverData] = useState<DriverData>({
     name: "",
     email: "",
@@ -85,7 +90,8 @@ export const DriverProfile = () => {
   // Handle window resize for responsive sidebar
   useEffect(() => {
     const handleResize = () => {
-      setSidebarOpen(window.innerWidth >= 1024);
+      setWindowWidth(window.innerWidth);
+      setSidebarOpen(window.innerWidth > 768);
     };
 
     handleResize();
@@ -110,9 +116,12 @@ export const DriverProfile = () => {
     setPersonalInfoModalOpen(true);
   };
 
+  const handleNavigateToPersonalInfo = () => {
+    setActiveTab("personalInfo");
+  };
+
   const handleAddVehicle = () => {
-    // Navigate to add vehicle page
-    navigate("/driver/add-vehicle");
+    setAddVehicleModalOpen(true);
   };
 
   const handleSavePersonalInfo = (updatedData: {
@@ -193,7 +202,7 @@ export const DriverProfile = () => {
           <DriverHomeTab
             driverData={driverData}
             loading={loading}
-            onEditPersonalInfo={handleEditPersonalInfo}
+            onEditPersonalInfo={handleNavigateToPersonalInfo}
           />
         );
       case "personalInfo":
@@ -221,30 +230,33 @@ export const DriverProfile = () => {
           <DriverHomeTab
             driverData={driverData}
             loading={loading}
-            onEditPersonalInfo={handleEditPersonalInfo}
+            onEditPersonalInfo={handleNavigateToPersonalInfo}
           />
         );
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-gray-100">
+    <div className="min-h-screen bg-gradient-to-b from-green-50 to-gray-100">
       <UserHeader
         navigate={handleNavigate}
         handleLogout={handleLogout}
         username={driverData.name}
       />
 
-      <div className="flex relative w-full">
+      <div className="flex relative w-full pl-0 pr-4 pt-6">
 
         {/* Mobile menu button */}
-        <Button
-          type="default"
-          icon={<MenuOutlined />}
-          className="lg:hidden fixed top-20 left-4 z-30 bg-white shadow-md hover:bg-blue-50 transition-all duration-300"
-          onClick={toggleSidebar}
-          size="middle"
-        />
+        {windowWidth <= 768 && (
+          <Button
+            type="default"
+            icon={<MenuOutlined />}
+            className={`fixed top-20 left-4 z-30 bg-white shadow-md
+              hover:bg-green-50 transition-all duration-300 ${sidebarOpen ? 'rotate-90' : ''}`}
+            onClick={toggleSidebar}
+            size="middle"
+          />
+        )}
 
         {/* Sidebar */}
         <DriverSidebar
@@ -252,21 +264,23 @@ export const DriverProfile = () => {
           onTabChange={setActiveTab}
           isOpen={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
+          windowWidth={windowWidth}
           driverData={{
             name: driverData.name,
             email: driverData.email,
             profileImage: driverData.profileImage,
           }}
+          handleLogout={handleLogout}
         />
 
         {/* Main Content */}
-        <div className="flex-1 p-4 md:p-6 lg:p-10 min-h-screen w-full transition-all duration-300 ease-in-out">
-          <div className="w-full max-w-7xl mx-auto bg-white rounded-xl shadow-sm p-6 md:p-8 lg:p-10">
+        <div className="flex-1 p-2 md:p-4 min-h-screen w-full transition-all duration-300 ease-in-out">
+          <div className="w-full mx-auto bg-white rounded-xl shadow-sm p-4 md:p-6">
             {renderTabContent()}
           </div>
           
           {/* Footer */}
-          <div className="mt-8 text-center text-gray-500 text-sm py-4">
+          <div className="mt-4 text-center text-gray-500 text-sm py-2">
             <p>&copy; {new Date().getFullYear()} Gokeral. All rights reserved.</p>
           </div>
         </div>
@@ -289,6 +303,12 @@ export const DriverProfile = () => {
             relation: driverData.personalInfo.emergencyContact.relationship || "",
           } : undefined,
         }}
+      />
+
+      {/* Add Vehicle Modal */}
+      <AddVehicleModal
+        open={addVehicleModalOpen}
+        onClose={() => setAddVehicleModalOpen(false)}
       />
     </div>
   );

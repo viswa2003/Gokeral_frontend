@@ -12,7 +12,7 @@ interface DriverPersonalInfoTabProps {
 
 export const DriverPersonalInfoTab = ({ driverData, loading, onEditPersonalInfo }: DriverPersonalInfoTabProps) => {
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-8">
       
       {/* HEADER WITH EDIT BUTTON */}
       <div className="flex items-center justify-between">
@@ -34,7 +34,7 @@ export const DriverPersonalInfoTab = ({ driverData, loading, onEditPersonalInfo 
           
           <div className="space-y-3">
             <div className="flex items-center gap-3 py-3 border-b">
-              <PhoneOutlined className="text-xl text-blue-600" />
+              <PhoneOutlined className="text-xl text-green-600" />
               <div className="flex-1">
                 <span className="text-gray-600 text-sm">Phone Number</span>
                 <p className="font-medium text-gray-800">{driverData.phoneNumber}</p>
@@ -42,7 +42,7 @@ export const DriverPersonalInfoTab = ({ driverData, loading, onEditPersonalInfo 
             </div>
 
             <div className="flex items-center gap-3 py-3 border-b">
-              <IdcardOutlined className="text-xl text-blue-600" />
+              <IdcardOutlined className="text-xl text-green-600" />
               <div className="flex-1">
                 <span className="text-gray-600 text-sm">Driver License Number</span>
                 <p className="font-medium text-gray-800">{driverData.driverLicenseNumber}</p>
@@ -53,7 +53,7 @@ export const DriverPersonalInfoTab = ({ driverData, loading, onEditPersonalInfo 
       </Card>
 
       {/* PERSONAL INFORMATION */}
-      <Card className="shadow-md rounded-2xl">
+      <Card className="shadow-md rounded-2xl mt-6 pt-6">
         <Skeleton loading={loading} active>
           <h3 className="text-xl font-semibold text-gray-800 mb-4">Personal Information</h3>
           
@@ -103,7 +103,7 @@ export const DriverPersonalInfoTab = ({ driverData, loading, onEditPersonalInfo 
       </Card>
 
       {/* LANGUAGES & CERTIFICATIONS */}
-      <Card className="shadow-md rounded-2xl">
+      <Card className="shadow-md rounded-2xl mt-12">
         <Skeleton loading={loading} active>
           <h3 className="text-xl font-semibold text-gray-800 mb-4">Languages & Certifications</h3>
 

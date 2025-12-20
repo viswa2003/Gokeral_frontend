@@ -43,7 +43,11 @@ api.interceptors.response.use(
       data: error.response?.data,
     });
 
-    if (error.response?.status === 401) {
+    // Only redirect to home on 401 if it's NOT a login/register endpoint
+    const isAuthEndpoint = error.config?.url?.includes('/login') || 
+                          error.config?.url?.includes('/register');
+    
+    if (error.response?.status === 401 && !isAuthEndpoint) {
       console.warn('⚠️ [UNAUTHORIZED] Clearing localStorage and redirecting');
       localStorage.clear();
       window.location.href = '/';

@@ -1,10 +1,14 @@
 import React, { useState } from "react";
+import { Modal } from "antd";
 import { Car, FileImage, CheckCircle, AlertCircle, Upload } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-import vehicleService from "../../../services/vehicleService";
+import vehicleService from '../../../../services/vehicleService';
 
-const AddVehiclePage: React.FC = () => {
-  const navigate = useNavigate();
+interface AddVehicleModalProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+const AddVehicleModal: React.FC<AddVehicleModalProps> = ({ open, onClose }) => {
   const [make, setMake] = useState("");
   const [model, setModel] = useState("");
   const [year, setYear] = useState("");
@@ -59,10 +63,10 @@ const AddVehiclePage: React.FC = () => {
 
       setSuccess(true);
 
-      // Redirect after success
+      // Close modal after success
       setTimeout(() => {
-        navigate('/driver/profile');
-      }, 2000);
+        onClose();
+      }, 1500);
 
     } catch (err: any) {
       console.error('Vehicle creation error:', err);
@@ -76,12 +80,19 @@ const AddVehiclePage: React.FC = () => {
   };
 
   const handleCancel = () => {
-    navigate(-1); // Go back to previous page
+    onClose();
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-3">
-      <form onSubmit={handleSubmit} className="w-full max-w-4xl bg-white shadow-xl rounded-lg p-5 my-4">
+    <Modal
+      open={open}
+      onCancel={onClose}
+      footer={null}
+      width={900}
+      destroyOnClose
+      centered
+    >
+      <form onSubmit={handleSubmit} className="w-full">
         <h1 className="text-2xl font-bold text-gray-800 mb-4">Add Vehicle</h1>
 
         {/* Success Message */}
@@ -109,7 +120,7 @@ const AddVehiclePage: React.FC = () => {
             <input
               type="text"
               placeholder="Make (e.g. Toyota)"
-              className="w-full p-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full p-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
               value={make}
               onChange={(e) => setMake(e.target.value)}
               required
@@ -117,7 +128,7 @@ const AddVehiclePage: React.FC = () => {
             <input
               type="text"
               placeholder="Model (e.g. Innova)"
-              className="w-full p-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full p-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
               value={model}
               onChange={(e) => setModel(e.target.value)}
               required
@@ -138,7 +149,7 @@ const AddVehiclePage: React.FC = () => {
             <input
               type="number"
               placeholder="Seats"
-              className="w-full p-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full p-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
               value={seats}
               onChange={(e) => setSeats(e.target.value)}
               min="1"
@@ -148,13 +159,13 @@ const AddVehiclePage: React.FC = () => {
             <input
               type="text"
               placeholder="License Plate"
-              className="w-full p-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full p-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
               value={licensePlate}
               onChange={(e) => setLicensePlate(e.target.value)}
               required
             />
             <select
-              className="w-full p-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full p-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
               value={vehicleType}
               onChange={(e) => setVehicleType(e.target.value)}
               required
@@ -165,7 +176,7 @@ const AddVehiclePage: React.FC = () => {
               <option value="Hatchback">Hatchback</option>
             </select>
             <select
-              className="w-full p-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full p-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
               value={vehicleClass}
               onChange={(e) => setVehicleClass(e.target.value)}
               required
@@ -292,8 +303,8 @@ const AddVehiclePage: React.FC = () => {
           </button>
         </div>
       </form>
-    </div>
+    </Modal>
   );
 };
 
-export default AddVehiclePage;
+export default AddVehicleModal;

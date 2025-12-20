@@ -1,4 +1,4 @@
-import RegistrationForm from "../components/registration/RegistrationForm";
+import RegistrationForm from "../../components/registration/RegistrationForm";
 
 const DriverRegistration = () => {
   return (

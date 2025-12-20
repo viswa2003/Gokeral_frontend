@@ -1,4 +1,4 @@
-import LoginForm from "../components/login/LoginForm";
+import LoginForm from "../../components/login/LoginForm";
 
 const DriverLogin = () => {
   return (
@@ -9,6 +9,8 @@ const DriverLogin = () => {
       title="Driver Login"
       subtitle="Access your professional driver account"
       forgotPasswordLink="/driver/forgot-password"
+      switchLoginLink="/user/login"
+      switchLoginText="Login as User"
     />
   );
 };

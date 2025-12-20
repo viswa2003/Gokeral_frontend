@@ -51,18 +51,16 @@ export const authService = {
   userRegister: async (data: UserSignupData): Promise<AuthResponse> => {
     try {
       console.log('🔵 [USER REGISTER] Sending request:', {
-        name: data.name,
+        fullName: data.name,
         email: data.email,
-        phone: data.phone,
-        agreement: data.agreement,
+        phoneNumber: data.phone,
       });
       
       const response = await api.post<AuthResponse>('/auth/register-user', {
-        name: data.name,
+        fullName: data.name,
         email: data.email,
-        phone: data.phone,
+        phoneNumber: data.phone,
         password: data.password,
-        agreement: data.agreement,
       });
       
       console.log('✅ [USER REGISTER] Response:', response.data);
@@ -142,21 +140,18 @@ export const authService = {
   driverRegister: async (data: DriverSignupData): Promise<AuthResponse> => {
     try {
       console.log('🔵 [DRIVER REGISTER] Sending request:', {
-        name: data.name,
+        fullName: data.name,
         email: data.email,
-        phone: data.phone,
-        licenseNo: data.drivinglicenseNo,
-        agreement: data.agreement,
+        phoneNumber: data.phone,
+        driverLicenseNumber: data.drivinglicenseNo,
       });
       
       const response = await api.post<AuthResponse>('/auth/register-driver', {
-        name: data.name,
+        fullName: data.name,
         email: data.email,
-        phone: data.phone,
+        phoneNumber: data.phone,
         password: data.password,
-        drivinglicenseNo: data.drivinglicenseNo,
-        agreement: data.agreement,
-        role: 'DRIVER',
+        driverLicenseNumber: data.drivinglicenseNo,
       });
       
       console.log('✅ [DRIVER REGISTER] Response:', response.data);

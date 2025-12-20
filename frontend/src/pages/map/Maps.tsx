@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { message } from 'antd';
 import MapControls from '../../components/map/MapControls';
 import MapArea from '../../components/map/MapArea';
-import { UserHeader } from '../../components/UserHeader';
+import { UserHeader } from '../../components/user/UserHeader';
 import { authService } from '../../services/authServices';
 
 // Define libraries array outside component to prevent re-renders
@@ -52,7 +52,7 @@ const Maps: React.FC = () => {
       />
 
       {/* Main Content Area */}
-      <div className="flex flex-1 w-full pt-20 pb-2 px-2 gap-2">
+      <div className="flex flex-1 w-full pt-2 pb-2 px-2 gap-2">
         
         <MapControls 
           onDirectionsCalculated={(result) => setDirectionsResponse(result)}

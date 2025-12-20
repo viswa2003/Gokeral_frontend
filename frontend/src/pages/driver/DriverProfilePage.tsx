@@ -1,4 +1,4 @@
-import { DriverProfile } from "../components/profile/DriverProfile";
+import { DriverProfile } from "../../components/driver/DriverProfile";
 
 export const DriverProfilePage = () => {
   return <DriverProfile />;

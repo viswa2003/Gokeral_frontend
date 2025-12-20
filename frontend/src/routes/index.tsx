@@ -1,16 +1,16 @@
 import HomePage from "../pages/Home";
-import UserLogin from "../pages/UserLogin";
-import UserRegistration from "../pages/UserRegistration";
-import DriverLogin from "../pages/DriverLogin";
-import DriverRegistration from "../pages/DriverRegistration";
+import UserLogin from "../pages/user/UserLogin";
+import UserRegistration from "../pages/user/UserRegistration";
+import DriverLogin from "../pages/driver/DriverLogin";
+import DriverRegistration from "../pages/driver/DriverRegistration";
 // import UserDashboard from "../pages/UserDashboard";
 import { createBrowserRouter } from "react-router-dom";
-import AddVehiclePage from "../components/driverprofile/modal/driverAddVehicle"
-import { UserProfilePage } from "../pages/UserProfilePage";
-import DriverProfilePage from "../pages/DriverProfilePage";
+import AddVehiclePage from "../components/driver/driverprofile/modal/driverAddVehicle"
+import { UserProfilePage } from "../pages/user/UserProfilePage";
+import DriverProfilePage from "../pages/driver/DriverProfilePage";
 import TermsPrivacyPage from "../pages/about";
 import ContactPage from "../pages/contact/contack";
-import DriverPersonalInfoModal from "../components/driverprofile/modal/driverAddDetails";
+import DriverPersonalInfoModal from "../components/driver/driverprofile/modal/driverAddDetails";
 import Maps from "../pages/map/Maps";
 
 export const router = createBrowserRouter([
